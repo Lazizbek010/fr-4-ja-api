@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" >
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API LOYIHA</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+</head>
+
+<body class="flex flex-col min-h-screen bg-white text-black dark:bg-black dark:text-white">
+
+    <nav
+        class="nav bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 text-gray-800 dark:text-gray-200">
+        <div class="container w-[1300px] mx-auto py-2">
+            <div class="flex items-center justify-between">
+                <a href="" class="logo text-6xl font-bold text-white">LOGO</a>
+                <div class="flex items-center gap-6">
+                    <div class="links flex items-center gap-4">
+                        <a class="text-xl  rounded text-white hover:shadow-lg" href="">HOME</a>
+                        <a class="text-xl rounded text-white hover:shadow-lg" href="">ABOUT</a>
+                        <a class="text-xl rounded text-white hover:shadow-lg" href="">CONTACT</a>
+                    </div>
+                    <div class="cart relative">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                            stroke="white" class="size-8">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                        </svg>
+                        <span
+                            class="absolute top-[-10px] right-[-10px] w-5 h-5 bg-red-600 rounded-full flex justify-center items-center text-white">0</span>
+                    </div>
+                    <button onclick="register()" href="" class="text-lg px-5 py-2 rounded-xl font-semibold 
+                               bg-gradient-to-r from-indigo-500 to-blue-500 
+                               text-white shadow-md hover:shadow-lg hover:scale-105 
+                               transition-all duration-300">
+                        LOGIN
+                    </button>
+
+                </div>
+            </div>
+            <div class="flex items-center justify-between mt-4">
+                <div class="flex justify-between gap-4 bg-white py-2 px-4 w-[600px] rounded-full text-dark">
+                    <input class="grow outline-none text-black bg-transparent placeholder:text-gray-500 placeholder:italic" type="text" placeholder="Search Product...">
+                    <svg width="30" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="black" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                      </svg>
+                      
+                </div>
+                <div class="mode">
+                    <div class="dark-mode flex items-center gap-2 border-2 p-2 rounded-full cursor-pointer">
+                        <svg width="30" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+                          </svg>
+                          
+                        <span>Dark Mode</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+
+    <main class="grow">
+        <section>
+            <div class="container w-[1400px] mx-auto py-2">
+                <h1 class="text-center text-4xl font-bold mt-5">PRODUCTS</h1>
+
+                <!-- Slider main container -->
+                <div class="swiper">
+                    <!-- Additional required wrapper -->
+                    <div id="prs" class="swiper-wrapper"></div>
+
+                    <!-- If we need navigation buttons -->
+                    <div class="swiper-button-prev flex items-center justify-center rounded-full bg-red-500"></div>
+                    <div class="swiper-button-next flex items-center justify-center rounded-full bg-red-500"></div>
+                    <style>
+                        .swiper-button-prev,
+                        .swiper-button-next {
+                            width: 35px !important;
+                            height: 35px !important;
+                        }
+
+                        .swiper-button-next::after,
+                        .swiper-button-prev::after {
+                            font-size: 14px !important;
+                            color: #fff;
+                        }
+                    </style>
+
+                </div>
+            </div>
+        </section>
+
+
+        <section>
+            <div class="container w-[1400px] mx-auto py-2">
+                <h1 class="text-center text-4xl font-bold my-5">DUMMY JSON PRODUCTS</h1>
+
+                <div id="pr2" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                </div>
+
+                <div class="flex items-center justify-between border-t border-white/10 px-4 py-3 sm:px-6">
+                    <div class="flex flex-1 justify-between sm:hidden">
+                        <a href="#"
+                            class="relative inline-flex items-center rounded-md border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-gray-200 hover:bg-white/10">Previous</a>
+                        <a href="#"
+                            class="relative ml-3 inline-flex items-center rounded-md border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-gray-200 hover:bg-white/10">Next</a>
+                    </div>
+                    <div class="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
+                        <div>
+                            <p class="text-sm text-gray-300">
+                                Showing
+                                <span class="font-medium">1</span>
+                                to
+                                <span class="font-medium">10</span>
+                                of
+                                <span class="font-medium">97</span>
+                                results
+                            </p>
+                        </div>
+                        <div>
+                            <nav aria-label="Pagination" class="isolate inline-flex -space-x-px rounded-md">
+                                <a href="#"
+                                    class="relative inline-flex items-center rounded-l-md px-2 py-2 text-gray-400 inset-ring inset-ring-gray-700 hover:bg-white/5 focus:z-20 focus:outline-offset-0">
+                                    <span class="sr-only">Previous</span>
+                                    <svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true"
+                                        class="size-5">
+                                        <path
+                                            d="M11.78 5.22a.75.75 0 0 1 0 1.06L8.06 10l3.72 3.72a.75.75 0 1 1-1.06 1.06l-4.25-4.25a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.06 0Z"
+                                            clip-rule="evenodd" fill-rule="evenodd" />
+                                    </svg>
+                                </a>
+                                <!-- Current: "z-10 text-white focus-visible:outline-2 focus-visible:outline-offset-2 bg-indigo-500 focus-visible:outline-indigo-500", Default: "inset-ring focus:outline-offset-0 text-gray-200 inset-ring-gray-700 hover:bg-white/5" -->
+                                <a href="#" aria-current="page"
+                                    class="relative z-10 inline-flex items-center bg-indigo-500 px-4 py-2 text-sm font-semibold text-white focus:z-20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">1</a>
+                                <a href="#"
+                                    class="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-gray-200 inset-ring inset-ring-gray-700 hover:bg-white/5 focus:z-20 focus:outline-offset-0">2</a>
+                                <span
+                                    class="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-gray-400 inset-ring inset-ring-gray-700 focus:outline-offset-0">...</span>
+                                <a href="#"
+                                    class="relative inline-flex items-center rounded-r-md px-2 py-2 text-gray-400 inset-ring inset-ring-gray-700 hover:bg-white/5 focus:z-20 focus:outline-offset-0">
+                                    <span class="sr-only">Next</span>
+                                    <svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true"
+                                        class="size-5">
+                                        <path
+                                            d="M8.22 5.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 10 8.22 6.28a.75.75 0 0 1 0-1.06Z"
+                                            clip-rule="evenodd" fill-rule="evenodd" />
+                                    </svg>
+                                </a>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+
+
+
+
+
+
+    <footer
+        class="bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 text-gray-800 dark:text-gray-200 py-12 px-4 md:px-8 lg:px-16">
+        <div class="max-w-7xl mx-auto">
+            <!-- Footer Content Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <!-- Brand Section -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-2">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ccdbe936-1a5e-4bcb-8b77-015fd9f942ef.png"
+                            alt="Sayt logotipi - minimal dizayndagi ko'tarilgan qo'llar ramzi"
+                            class="w-10 h-10 rounded-lg">
+                        <span class="text-xl font-bold">Digital<span class="text-blue-600">Solutions</span></span>
+                    </div>
+                    <p class="text-sm">Bizning missiyamiz - har bir mijozga eng yaxshi digital echimlarni taqdim etish.
+                    </p>
+                    <div class="flex space-x-4">
+                        <!-- Social Icons -->
+                        <a href="#"
+                            class="social-icon bg-white dark:bg-gray-700 p-2 rounded-full shadow hover:shadow-md">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/db61afd0-f94a-4f92-8fde-7ddf43765914.png"
+                                alt="Telegram logo" class="w-5 h-5">
+                        </a>
+                        <a href="#"
+                            class="social-icon bg-white dark:bg-gray-700 p-2 rounded-full shadow hover:shadow-md">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5d17068c-cc45-4012-8534-486a2446d954.png"
+                                alt="Facebook logo" class="w-5 h-5">
+                        </a>
+                        <a href="#"
+                            class="social-icon bg-white dark:bg-gray-700 p-2 rounded-full shadow hover:shadow-md">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a1d8f7c1-7991-4fa0-a782-2f4fd0653aab.png"
+                                alt="Instagram logo" class="w-5 h-5">
+                        </a>
+                        <a href="#"
+                            class="social-icon bg-white dark:bg-gray-700 p-2 rounded-full shadow hover:shadow-md">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/71f0926d-2bb9-4e0e-8937-460846f03b1a.png"
+                                alt="YouTube logo" class="w-5 h-5">
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 hover-scale">Tezkor Havolalar</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-blue-600 hover:underline">Bosh sahifa</a></li>
+                        <li><a href="#" class="hover:text-blue-600 hover:underline">Biz haqimizda</a></li>
+                        <li><a href="#" class="hover:text-blue-600 hover:underline">Xizmatlar</a></li>
+                        <li><a href="#" class="hover:text-blue-600 hover:underline">Portfolio</a></li>
+                        <li><a href="#" class="hover:text-blue-600 hover:underline">Blog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 hover-scale">Xizmatlar</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-blue-600 hover:underline">Veb Dizayn</a></li>
+                        <li><a href="#" class="hover:text-blue-600 hover:underline">Dasturlash</a></li>
+                        <li><a href="#" class="hover:text-blue-600 hover:underline">SEO Optimallashtirish</a></li>
+                        <li><a href="#" class="hover:text-blue-600 hover:underline">Mobil Ilovalar</a></li>
+                        <li><a href="#" class="hover:text-blue-600 hover:underline">Marketing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4 hover-scale">Aloqa</h3>
+                    <address class="not-italic space-y-2">
+                        <div class="flex items-start">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/66d5aaab-09e0-4c5f-ae83-d43f36b7f3c9.png"
+                                alt="Manzil ikonkasi" class="mt-1 mr-2 w-4 h-4">
+                            <span>Andijon sh, Asaka t, 45-uy</span>
+                        </div>
+                        <div class="flex items-start">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b634b968-2bf3-40cd-ae9d-031effdfe40d.png"
+                                alt="Telefon ikonkasi" class="mt-1 mr-2 w-4 h-4">
+                            <span>+998 97 123 11 00</span>
+                        </div>
+                        <div class="flex items-start">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5a631487-6178-4058-94df-0de2b9c96fdf.png"
+                                alt="Email ikonkasi" class="mt-1 mr-2 w-4 h-4">
+                            <span>litechitacademy@gmail.com</span>
+                        </div>
+                    </address>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-gray-300 dark:border-gray-700 mb-6"></div>
+
+            <!-- Copyright -->
+            <div class="flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>© 2023 LITECH ACADENY. Barcha huquqlar himoyalangan.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-blue-600 hover:underline">Foydalanish shartlari</a>
+                    <a href="#" class="hover:text-blue-600 hover:underline">Maxfiylik siyosati</a>
+                    <a href="#" class="hover:text-blue-600 hover:underline">Cookie sozlamalari</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+
+
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="./js/main.js"></script>
+    <script src="./js/swiper.js"></script>
+    <script src="./js/mode.js"></script>
+    <script src="./js/register.js"></script>
+</body>
+
+</html>
